@@ -1,265 +1,118 @@
-# 🛍️ AI Shopping Assistant (Telegram + n8n + AI)
+# 🚀 Learning Path Generator
 
-An AI-powered Shopping Assistant built with **n8n**, **Telegram**, and **Large Language Models (LLMs)** that helps users search for products using natural language. The assistant fetches real-time product information from Amazon and provides personalized recommendations directly inside Telegram.
+An AI-powered Learning Path Generator that creates personalized learning roadmaps based on a user's skill level, goals, and interests. This project helps learners discover a structured path with recommended topics, resources, and milestones.
 
----
+## 📌 Features
 
-# 📌 Project Overview
+* 🎯 Personalized learning paths
+* 🤖 AI-generated recommendations
+* 📚 Curated learning resources
+* 🛣️ Step-by-step roadmap
+* ⚡ Fast and user-friendly interface
+* 🌐 Responsive design
 
-Online shopping often overwhelms users with hundreds of product options, making it difficult to compare prices, ratings, and features.
+## 🛠️ Tech Stack
 
-This project solves that problem by creating an intelligent shopping assistant that:
+### Frontend
 
-* 🔍 Understands natural language product queries
-* 💬 Works directly inside Telegram
-* 🤖 Uses AI to interpret user intent
-* 🛒 Fetches live Amazon product data
-* ⭐ Returns the top relevant products with ratings and prices
-* 👕 Provides personalized shopping and fashion recommendations
+* HTML
+* CSS
+* JavaScript
 
-Everything happens within Telegram, eliminating the need to browse multiple shopping websites.
-
----
-
-# 🚀 Features
-
-* 📱 Telegram Bot Integration
-* 🤖 AI-powered Product Search
-* 💬 Text-based Shopping Queries
-* 🎤 Voice Message Support (Future Enhancement)
-* 🛍️ Real-time Amazon Product Search
-* ⭐ Product Ratings
-* 💰 Live Pricing
-* 👔 Personalized Fashion Recommendations
-* ⚡ Instant Responses
-* 🔄 Automated Workflow using n8n
-
----
-
-# 🛠️ Tech Stack
-
-### Workflow Automation
+### Backend
 
 * n8n
+* AI Model (LLM)
+* REST API
 
-### AI Model
+### Tools
 
-* Google Gemini
-* Claude (Optional)
+* VS Code
+* Git
+* GitHub
 
-### Messaging Platform
-
-* Telegram Bot API
-
-### Data Source
-
-* Amazon India
-* Scraper API
-
-### Integration
-
-* HTTP Request Node
-
----
-
-# 🏗️ Workflow Architecture
+## 📂 Project Structure
 
 ```text
-User (Telegram)
-        │
-        ▼
-Telegram Trigger
-        │
-        ▼
-AI Agent (Gemini / Claude)
-        │
-        ▼
-Extract Product Query
-        │
-        ▼
-HTTP Request
-        │
-        ▼
-Scraper API
-        │
-        ▼
-Amazon India
-        │
-        ▼
-Product Results
-        │
-        ▼
-AI Formats Response
-        │
-        ▼
-Telegram Reply
+learning-path-generator/
+│── README.md
+│── screenshots/
+│── assets/
+│── workflow/
+│   └── learning-path-generator.json
+│── docs/
+│── LICENSE
 ```
 
----
+## 🚀 Getting Started
 
-# 📂 Project Structure
+### 1. Clone the Repository
 
-```text
-ai-shopping-assistant/
-│
-├── README.md
-├── workflow/
-│   └── ai-shopping-assistant.json
-├── screenshots/
-├── docs/
-└── LICENSE
+```bash
+git clone https://github.com/Rahulggowda/learning-path-generator.git
 ```
 
----
+### 2. Open the Project
 
-# ⚙️ How It Works
-
-## Step 1 – Configure Telegram Bot
-
-* Open Telegram.
-* Search for **BotFather**.
-* Create a new bot using `/newbot`.
-* Copy the Bot Token.
-* Add the Telegram Trigger node in n8n.
-* Connect your bot using the token.
-
----
-
-## Step 2 – Add an AI Agent
-
-Configure an AI model such as **Google Gemini** or **Claude**.
-
-The AI agent:
-
-* Understands user intent
-* Extracts product requirements
-* Generates structured search queries
-* Formats responses
-
-Example:
-
-**User Input**
-
-```
-Red shoes under ₹2000
+```bash
+cd learning-path-generator
 ```
 
-The AI extracts:
+### 3. Import the Workflow
 
-* Product: Red Shoes
-* Budget: ₹2000
+* Open your n8n instance.
+* Click **Import Workflow**.
+* Select the workflow JSON file from the `workflow` folder.
+* Configure the required API credentials.
+* Save and activate the workflow.
 
----
+## 📷 Screenshots
 
-## Step 3 – Search Products
-
-Use the **HTTP Request** node to call the **Scraper API**.
-
-The API retrieves:
-
-* Product Name
-* Price
-* Rating
-* Product URL
-* Image
-* Availability
-
-from **Amazon India** in real time.
-
----
-
-## Step 4 – Send Response
-
-The AI formats the retrieved products into a clean and readable message.
-
-Example:
-
-```
-Top 5 Results
-
-1. Puma Running Shoes
-₹1,899
-⭐ 4.5
-
-2. Adidas Sneakers
-₹1,999
-⭐ 4.4
-
-3. Campus Shoes
-₹1,699
-⭐ 4.3
-```
-
-The formatted response is sent back to the user through Telegram.
-
----
-
-# 📷 Screenshots
-
-Add screenshots inside the `screenshots` folder.
+Add screenshots inside the `screenshots` folder and reference them here.
 
 Example:
 
 ```markdown
-![Telegram Bot](screenshots/telegram-bot.png)
-
-![Workflow](screenshots/workflow.png)
-
-![Response](screenshots/result.png)
+![Home](screenshots/home.png)
 ```
 
----
+## 💡 How It Works
 
-# 💬 Example Queries
+1. User provides learning goals.
+2. The workflow processes the request.
+3. The AI analyzes the user's input.
+4. A personalized learning roadmap is generated.
+5. The roadmap is displayed to the user.
 
-* Running shoes under ₹3000
-* Red shirt under ₹2000
-* Best smartwatch below ₹5000
-* Wireless earbuds under ₹2500
-* Formal shoes for men
-* Black hoodie for women
-* Gaming mouse under ₹1500
+## 📈 Future Improvements
 
----
+* User authentication
+* Progress tracking
+* Course completion analytics
+* PDF roadmap export
+* Multiple AI model support
+* Learning reminders
 
-# 🌟 Future Enhancements
+## 🤝 Contributing
 
-* 🎤 Voice Search
-* 🖼️ Image-based Product Search
-* ❤️ Wishlist Support
-* 🛒 Cart Suggestions
-* 💳 Price Drop Alerts
-* 📈 Product Comparison
-* 🧠 Personalized Shopping History
-* 🏷️ Coupon Recommendations
-* 🌐 Multi-store Search (Amazon, Flipkart, Myntra)
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome.
+Contributions are welcome!
 
 1. Fork the repository.
-2. Create a new branch.
+2. Create a new feature branch.
 3. Commit your changes.
-4. Push your branch.
+4. Push to your branch.
 5. Open a Pull Request.
 
----
-
-# 📄 License
+## 📄 License
 
 This project is licensed under the MIT License.
 
----
-
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Rahul G Gowda**
 
-GitHub: https://github.com/Rahulggowda
+* GitHub: https://github.com/Rahulggowda
 
 ---
 
-⭐ If you found this project useful, consider giving it a star on GitHub!
+⭐ If you found this project useful, please consider giving it a star on GitHub!
